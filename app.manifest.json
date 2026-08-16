@@ -1,0 +1,16 @@
+{
+  "name": "DSH Desktop",
+  "id": "com.dsh.desktop",
+  "description": "Windows desktop shell for the DeepSeek Harness Web GUI (Electron + dsh sidecar).",
+  "appVersion": "0.1.0",
+  "schemaVersion": 1,
+  "profile": "desktop",
+  "dataDir": "data",
+  "portable": true,
+  "patch": "config/app.patch.yml",
+  "dsh": {
+    "package": "@deepseek-ai/dsh",
+    "pinned": "0.1.0-rc.6",
+    "strategy": "exact"
+  }
+}

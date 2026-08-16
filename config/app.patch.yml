@@ -1,0 +1,21 @@
+# DSH Desktop 专属定制层（随程序分发，官方同步上游时此文件永不被覆盖）。
+#
+# 由外壳通过: dsh --profile desktop --patch config/app.patch.yml 注入，
+# 应用顺序在 bundle 层 -> profile 层 -> home 层之后，优先级最高。
+# 这里放"桌面 App 独有的差异"；通用的官方行为交给 bundle 层去演进。
+#
+# 支持的操作（与 cordis.patch.yml 语法一致）：
+#   - 按 id 覆盖 config / 改 name
+#   - disabled: true 关闭某条插件
+#   - insert 新增条目（配合 dsh plugin add 安装的包）
+
+# 桌面 App 无需浏览器端 HMR（那只在开发态 pnpm run dev:web 时才有意义），关闭省资源。
+- id: client-hmr
+  name: '@deepseek-ai/dsh-client-hmr'
+  disabled: true
+
+# 更多示例（按需取消注释）：
+# - id: spill-policy
+#   name: '@deepseek-ai/dsh-spill-policy'
+#   config:
+#     maxInlineBytes: 65536

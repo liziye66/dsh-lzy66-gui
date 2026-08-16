@@ -1,0 +1,61 @@
+{
+  "name": "dsh-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Windows desktop shell for the DeepSeek Harness Web GUI — an Electron window over the bundled dsh web server.",
+  "author": "DSH Desktop",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "verify": "node scripts/verify-core.js",
+    "export": "node scripts/export.js",
+    "import": "node scripts/import.js",
+    "sync-upstream": "node scripts/sync-upstream.js",
+    "icon": "node scripts/make-icon.js",
+    "verify-bundled": "node scripts/verify-bundled.js",
+    "build": "electron-builder --win zip dir",
+    "build:portable": "node scripts/build-portable.js --zip",
+    "build:installer": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.1.0-rc.6"
+  },
+  "devDependencies": {
+    "electron": "43.4.0",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "com.dsh.desktop",
+    "productName": "DSH Desktop",
+    "asar": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "app.manifest.json",
+      "config/**/*",
+      "resources/**/*",
+      "scripts/**/*",
+      "package.json",
+      "!data/**/*",
+      "!release/**/*",
+      "!.npm-cache/**/*",
+      "!.verify-*/**",
+      "!*.log"
+    ],
+    "win": {
+      "target": [
+        "zip",
+        "dir"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DSH Desktop"
+    }
+  }
+}

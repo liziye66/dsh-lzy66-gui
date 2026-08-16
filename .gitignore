@@ -1,0 +1,20 @@
+# 数据目录（随运行生成，不应入库；删除即回到出厂状态）
+data/
+*.bak-*
+
+# 依赖
+node_modules/
+.npm-cache/
+
+# 下载的运行时与工具（可用 scripts/download-node.js 重新获取；uv/uvx 供 Python 类 MCP 用，可选）
+resources/node/
+resources/tools/
+
+# 打包产物
+release/
+
+# 日志与临时产物
+*.log
+.verify-*/
+.export-*/
+.import-*/

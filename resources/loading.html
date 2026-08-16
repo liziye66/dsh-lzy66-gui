@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DSH Desktop</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #0f1115; color: #c9d1d9;
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; }
+  .wrap { text-align: center; }
+  .logo { width: 260px; height: 65px; object-fit: contain; margin-bottom: 28px; }
+  .spinner { width: 36px; height: 36px; margin: 0 auto 16px; border: 3px solid #2b3240;
+    border-top-color: #4d8bff; border-radius: 50%; animation: spin 0.9s linear infinite; }
+  h1 { font-size: 15px; font-weight: 500; margin: 0 0 8px; }
+  p { font-size: 12px; color: #6b7280; margin: 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <img id="logo" class="logo" alt="DeepSeek" src="icons/black/wordmark.png">
+    <div class="spinner"></div>
+    <h1>正在启动 DSH Desktop…</h1>
+    <p>首次启动或杀毒软件扫描时可能需要稍等片刻</p>
+  </div>
+  <script>
+    // 主进程通过 loadFile 的 query 传入解析后的图标颜色（auto 已解析为 black/white）
+    var color = new URLSearchParams(location.search).get('color') || 'black';
+    document.getElementById('logo').src = 'icons/' + color + '/wordmark.png';
+  </script>
+</body>
+</html>

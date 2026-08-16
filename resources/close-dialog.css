@@ -1,0 +1,52 @@
+/* DSH Desktop 关闭弹窗 —— 鲸歌(whale-song)风格 */
+.dsh-cd-overlay {
+  position: fixed; inset: 0; z-index: 2147483600;
+  display: none; align-items: center; justify-content: center;
+}
+.dsh-cd-overlay.dsh-cd-open { display: flex; }
+.dsh-cd-mask {
+  position: absolute; inset: 0;
+  background: rgba(10, 30, 74, 0.35);
+  backdrop-filter: blur(5px);
+}
+body[data-ds-dark-theme] .dsh-cd-mask { background: rgba(0, 0, 0, 0.55); }
+.dsh-cd-box {
+  position: relative; width: 360px; padding: 24px 22px 20px;
+  background: rgba(244, 248, 253, 0.97);
+  color: #0a1e4a;
+  border: 1px solid rgba(26, 58, 122, 0.16);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(10, 30, 74, 0.28);
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+body[data-ds-dark-theme] .dsh-cd-box {
+  background: rgba(13, 28, 60, 0.97);
+  color: #d8e5f5;
+  border-color: rgba(168, 200, 232, 0.16);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+.dsh-cd-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.dsh-cd-sub { font-size: 13px; margin-bottom: 8px; color: #406fab; }
+body[data-ds-dark-theme] .dsh-cd-sub { color: #a2b4cf; }
+.dsh-cd-detail { font-size: 12px; color: #6078a0; line-height: 1.7; margin-bottom: 14px; }
+body[data-ds-dark-theme] .dsh-cd-detail { color: #8494c2; }
+.dsh-cd-remember {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 12px; color: #406fab; cursor: pointer; margin-bottom: 16px; user-select: none;
+}
+body[data-ds-dark-theme] .dsh-cd-remember { color: #a2b4cf; }
+.dsh-cd-check { accent-color: #4d8fd4; }
+.dsh-cd-actions { display: flex; flex-direction: column; gap: 8px; }
+.dsh-cd-btn {
+  width: 100%; padding: 11px 14px; border-radius: 10px; border: none;
+  font-size: 13px; font-weight: 500; cursor: pointer; transition: background .16s ease, transform .1s ease;
+}
+.dsh-cd-btn:active { transform: translateY(1px); }
+.dsh-cd-primary { background: #4d8fd4; color: #fff; box-shadow: 0 2px 8px rgba(77, 143, 212, 0.28); }
+.dsh-cd-primary:hover { background: #5c9cdb; }
+.dsh-cd-ghost {
+  background: transparent; color: #2f6fb8; border: 1px solid rgba(77, 143, 212, 0.35);
+}
+.dsh-cd-ghost:hover { background: rgba(77, 143, 212, 0.08); color: #4d8fd4; }
+body[data-ds-dark-theme] .dsh-cd-ghost { color: #8ab4de; border-color: rgba(138, 180, 222, 0.35); }
